@@ -1,0 +1,11 @@
+APPLE BOOK — CHRONICLE UPDATE
+
+1. Upload the complete contents of this folder to the root of the existing GitHub Pages repository, preserving the assets/ and supabase/ directories.
+2. The profile GIF URL and display style are stored in profiles.app_data; no new SQL column is required.
+3. Supabase migration order:
+   - If the earlier profile-feature migration was never applied, apply 202612150001_chronicle_features.sql and then 202612150002_chronicle_table_names.sql.
+   - If the earlier migration with the legacy table names was already applied, apply only 202612150002_chronicle_table_names.sql. It renames the existing tables to the Chronicle names while retaining the data and attached RLS/grants.
+4. After deploying, hard-refresh the site (Ctrl+Shift+R). The service-worker cache was versioned to v21-chronicle.
+
+Validation performed: JavaScript syntax checks (node --check), HTML structure/local reference checks, CSS parser checks, manifest icon checks, service-worker precache checks, and a repository scan for the removed feature/branding terms.
+A full live Supabase/browser integration test was not performed in this environment.
