@@ -1,0 +1,4 @@
+import { Compass, HelpCircle } from "lucide-react";
+export default function Sidebar({active,onSelect,items}) {
+  return <nav className="side-nav"><span className="nav-label">MENU</span>{items.map(([name,Icon])=><button key={name} className={active===name?"active":""} onClick={()=>onSelect(name)}><Icon size={18}/><span>{name==="Home"?"Главная":name==="My Profile"?"Мой профиль":name==="Friends"?"Друзья":name==="Messages"?"Сообщения":name==="Blog"?"Блог":"Настройки"}</span>{name==="Messages"&&<b>2</b>}</button>)}<div className="nav-divider"/><span className="nav-label">DISCOVER</span><button onClick={()=>onSelect("Friends")}><Compass size={18}/><span>Сообщество</span></button><button onClick={()=>alert("Справочный центр скоро появится")}><HelpCircle size={18}/><span>Помощь</span></button></nav>;
+}
