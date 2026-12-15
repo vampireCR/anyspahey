@@ -1,0 +1,4 @@
+import { Search, Bell, Menu, Sparkles } from "lucide-react";
+export default function Navbar({onMenu,onNotify}) {
+  return <header className="topbar"><div className="topbar-inner"><button className="mobile-menu" onClick={onMenu}><Menu/></button><a className="brand" href="#"><span className="brand-mark">s<span>✦</span></span><span>apple<span className="brand-light">book</span><small>social club · since forever</small></span></a><div className="search-box"><Search size={16}/><input placeholder="Найти людей, посты..." /><kbd>⌘ K</kbd></div><div className="top-actions"><button onClick={onNotify} aria-label="Уведомления"><Bell size={18}/><i/></button><div className="top-user"><img src="https://i.pravatar.cc/80?img=11" alt=""/><span>viktor</span></div></div></div></header>;
+}
